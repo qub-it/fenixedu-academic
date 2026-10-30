@@ -19,7 +19,6 @@
 package org.fenixedu.academic.domain.time.calendarStructure;
 
 import java.util.Comparator;
-import java.util.Objects;
 
 import org.fenixedu.academic.domain.ExecutionInterval;
 import org.fenixedu.academic.domain.ExecutionYear;
