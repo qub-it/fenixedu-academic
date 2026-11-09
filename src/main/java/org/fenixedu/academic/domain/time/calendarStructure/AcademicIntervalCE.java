@@ -109,11 +109,6 @@ public class AcademicIntervalCE extends AcademicIntervalCE_Base {
     }
 
     @Override
-    public String getPresentationName() {
-        return getParentEntry().getTitle().getContent() + " - " + getTitle().getContent() + " - [" + getType() + "]";
-    }
-
-    @Override
     public int getCardinality() {
         AcademicPeriod academicPeriod = getAcademicPeriod();
 
