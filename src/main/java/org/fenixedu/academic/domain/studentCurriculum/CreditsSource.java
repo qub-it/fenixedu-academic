@@ -21,5 +21,4 @@ public abstract class CreditsSource extends CreditsSource_Base {
             throw new DomainException("error.EnrolmentWrapper.unknown.enrolment");
         }
     }
-
 }
