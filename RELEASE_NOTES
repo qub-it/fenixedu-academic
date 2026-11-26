@@ -1,3 +1,5 @@
+- Refactor: Add domain methods to EvaluationSeason from EvaluationSeasonServices [#qubIT-Fenix-5018]
+
 64.6.1 (25-11-2026)
 - Refactor: Move Substitution under Credits [#qubIT-Fenix-9840]
 
