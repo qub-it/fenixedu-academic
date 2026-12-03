@@ -2328,24 +2328,6 @@ relation ExternalEnrolmentWrapperEnrolment {
     }
 }
 
-relation CreditsSourceEnrolment {
-    Enrolment playsRole sourceEnrolment {
-        multiplicity 0..1;
-    }
-    studentCurriculum.CreditsSource playsRole creditsSources {
-        multiplicity *;
-    }
-}
-
-relation CreditsSourceExternalEnrolment {
-    studentCurriculum.ExternalEnrolment playsRole sourceExternalEnrolment {
-        multiplicity 0..1;
-    }
-    studentCurriculum.CreditsSource playsRole creditsSources {
-        multiplicity *;
-    }
-}
-
 relation EvaluationExecutionCourse {
     ExecutionCourse playsRole associatedExecutionCourses {
         multiplicity *;

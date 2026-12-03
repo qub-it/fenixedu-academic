@@ -4,42 +4,22 @@ import org.fenixedu.academic.domain.Enrolment;
 import org.fenixedu.academic.domain.IEnrolment;
 import org.fenixedu.academic.domain.exceptions.DomainException;
 
-public class CreditsSource extends CreditsSource_Base {
+public abstract class CreditsSource extends CreditsSource_Base {
 
     protected CreditsSource() {
         super();
     }
 
-    protected CreditsSource(final Credits credits, final IEnrolment source) {
-        this();
-        super.init(credits);
+    static public CreditsSource create(final Credits credits, final IEnrolment enrolment) {
+        if (enrolment.isExternalEnrolment()) {
+            return new ExternalEnrolmentWrapper(credits, (ExternalEnrolment) enrolment);
 
-        if (source instanceof Enrolment) {
-            super.setSourceEnrolment((Enrolment) source);
-        } else if (source instanceof ExternalEnrolment) {
-            super.setSourceExternalEnrolment((ExternalEnrolment) source);
+        } else if (enrolment.isEnrolment()) {
+            return new InternalEnrolmentWrapper(credits, (Enrolment) enrolment);
+
         } else {
-            throw new DomainException("error.CreditsSource.unknown.source");
+            throw new DomainException("error.EnrolmentWrapper.unknown.enrolment");
         }
     }
 
-    @Override
-    public IEnrolment getIEnrolment() {
-        return getSourceEnrolment() != null ? getSourceEnrolment() : getSourceExternalEnrolment();
-    }
-
-    @jvstm.cps.ConsistencyPredicate
-    protected boolean checkExactlyOneSource() {
-        if (getClass() != CreditsSource.class || getCredits() == null) {
-            return true;
-        }
-        return (getSourceEnrolment() == null) != (getSourceExternalEnrolment() == null);
-    }
-
-    @Override
-    public void delete() {
-        super.setSourceEnrolment(null);
-        super.setSourceExternalEnrolment(null);
-        super.delete();
-    }
 }
