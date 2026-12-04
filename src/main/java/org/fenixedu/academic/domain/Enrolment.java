@@ -448,6 +448,15 @@ public class Enrolment extends Enrolment_Base implements IEnrolment {
         return EvaluationConfiguration.getInstance().getFinalEnrolmentEvaluation(this).orElse(null);
     }
 
+    public Optional<EnrolmentEvaluation> getFinalEnrolmentEvaluationBySeason(final EvaluationSeason season) {
+        return EvaluationConfiguration.getInstance().getFinalEnrolmentEvaluation(this, season);
+    }
+
+    private Optional<EnrolmentEvaluation> getTemporaryEvaluation(final EvaluationSeason season,
+            final ExecutionInterval interval) {
+        return getEnrolmentEvaluation(season, interval, Boolean.FALSE);
+    }
+
     @Override
     final public List<Enrolment> getEnrolments() {
         return Collections.singletonList(this);
@@ -501,8 +510,7 @@ public class Enrolment extends Enrolment_Base implements IEnrolment {
 
     @Override
     public Set<CurriculumLine> getCurriculumLinesForCurriculum(final StudentCurricularPlan studentCurricularPlan) {
-        return studentCurricularPlan.getCreditsSet().stream()
-                .filter(c -> c.getEnrolmentsSet().stream().anyMatch(ew -> ew.getIEnrolment() == this))
+        return studentCurricularPlan.getCreditsSet().stream().filter(c -> c.hasIEnrolments(this))
                 .flatMap(c -> c.getCreditsTargets().stream()).collect(Collectors.toSet());
     }
 
