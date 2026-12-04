@@ -22,7 +22,6 @@ import java.math.BigDecimal;
 import java.util.Comparator;
 import java.util.Set;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 import org.fenixedu.academic.domain.ExecutionInterval;
 import org.fenixedu.academic.domain.ExecutionYear;
@@ -118,11 +117,6 @@ public class ExternalEnrolment extends ExternalEnrolment_Base implements IEnrolm
         setEctsCredits(ectsCredits);
     }
 
-    public Set<CreditsSource> getAllCreditsSources() {
-        return Stream.<CreditsSource> concat(getEnrolmentWrappersSet().stream(), getCreditsSourcesSet().stream())
-                .collect(Collectors.toUnmodifiableSet());
-    }
-
     @Override
     public LocalizedString getName() {
         //External enrolments only have one name
@@ -158,7 +152,7 @@ public class ExternalEnrolment extends ExternalEnrolment_Base implements IEnrolm
     }
 
     private void checkRulesToDelete() {
-        if (!getAllCreditsSources().isEmpty()) {
+        if (!getEnrolmentWrappersSet().isEmpty()) {
             throw new DomainException("error.Enrolment.is.origin.in.some.Equivalence");
         }
     }
