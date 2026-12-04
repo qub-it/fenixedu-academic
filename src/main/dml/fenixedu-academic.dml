@@ -1532,7 +1532,6 @@ class student.PersonalIngressionData  {
 	Boolean dislocatedFromPermanentResidence;
 	AcademicalInstitutionType highSchoolType;
     GrantOwnerType grantOwnerType;    
-    MaritalStatus maritalStatus;
     DateTime lastModifiedDate;
 }
 
