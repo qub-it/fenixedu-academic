@@ -182,6 +182,16 @@ public class CreditsTest {
         assertTrue(substitution.getAverageEntries(null, previousYear).isEmpty());
     }
 
+    @Test
+    public void testCreditsSource_create() {
+        final Credits credits = newCredits(studentCurricularPlan, firstEnrolment);
+        final CreditsSource source = credits.getCreditsSources().iterator().next();
+
+        // an internal enrolment is stored as an InternalEnrolmentWrapper
+        assertTrue(source instanceof InternalEnrolmentWrapper);
+        assertEquals(firstEnrolment, source.getIEnrolment());
+    }
+
     private static DegreeCurricularPlan createDcp(final ExecutionYear executionYear, final DegreeType degreeType) {
         final Degree degree =
                 DegreeTest.createDegree(degreeType, "D" + UUID.randomUUID(), "D" + UUID.randomUUID(), executionYear);

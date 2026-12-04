@@ -41,7 +41,6 @@ import org.fenixedu.academic.domain.organizationalStructure.Unit;
 import org.fenixedu.academic.domain.student.Registration;
 import org.fenixedu.academic.domain.student.curriculum.Curriculum;
 import org.fenixedu.academic.domain.student.curriculum.ICurriculumEntry;
-import org.fenixedu.academic.domain.studentCurriculum.CreditsSource;
 import org.fenixedu.academic.domain.studentCurriculum.CurriculumGroup;
 import org.fenixedu.academic.domain.studentCurriculum.CurriculumLine;
 import org.fenixedu.academic.domain.studentCurriculum.EctsAndWeightProviderRegistry;
@@ -202,7 +201,7 @@ public class Enrolment extends Enrolment_Base implements IEnrolment {
     }
 
     protected void checkRulesToDelete() {
-        if (!getAllCreditsSources().isEmpty()) {
+        if (!getEnrolmentWrappersSet().isEmpty()) {
             throw new DomainException("error.Enrolment.is.origin.in.some.Equivalence");
         }
     }
@@ -458,11 +457,6 @@ public class Enrolment extends Enrolment_Base implements IEnrolment {
         return getEnrolmentEvaluation(season, interval, Boolean.FALSE);
     }
 
-    public Set<CreditsSource> getAllCreditsSources() {
-        return Stream.<CreditsSource> concat(getEnrolmentWrappersSet().stream(), getCreditsSourcesSet().stream())
-                .collect(Collectors.toUnmodifiableSet());
-    }
-
     @Override
     final public List<Enrolment> getEnrolments() {
         return Collections.singletonList(this);
@@ -685,7 +679,6 @@ public class Enrolment extends Enrolment_Base implements IEnrolment {
 
         enrolment.getEvaluationsSet().addAll(optionalEnrolment.getEvaluationsSet());
         enrolment.getEnrolmentWrappersSet().addAll(optionalEnrolment.getEnrolmentWrappersSet());
-        enrolment.getCreditsSourcesSet().addAll(optionalEnrolment.getCreditsSourcesSet());
         changeAttends(optionalEnrolment, enrolment);
         enrolment.createCurriculumLineLog(EnrolmentActionType.ENROL);
 
