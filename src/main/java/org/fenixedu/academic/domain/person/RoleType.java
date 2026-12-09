@@ -79,8 +79,6 @@ public enum RoleType implements IPresentableEnum {
 
     SPACE_MANAGER_SUPER_USER("#spaceManagerSudo"),
 
-    ALUMNI("allAlumni"),
-
     PEDAGOGICAL_COUNCIL("#pedagogicalCouncil"),
 
     CANDIDATE("candidate"),
