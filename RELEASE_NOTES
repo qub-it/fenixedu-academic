@@ -1,3 +1,5 @@
+- Refactor: Removes deprecated AcademicIntervalCE constructor and AcademicPeriodOrder migration logic [#qubIT-Fenix-9811]
+
 64.7.1 (09-12-2026)
 - Refactor: Add CreditsSource domain entity [#qubIT-Fenix-9840]
 
