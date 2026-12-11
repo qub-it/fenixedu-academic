@@ -1,3 +1,4 @@
+- Refactor: Delete CandidateGroup [#qubIT-Fenix-9977]
 - Refactor: Removes joda-time BaseSingleFieldPeriod inheritance from AcademicPeriod and its subclasses [#qubIT-Fenix-9835]
 - Refactor: Removes deprecated AcademicIntervalCE constructor and AcademicPeriodOrder migration logic [#qubIT-Fenix-9811]
 
