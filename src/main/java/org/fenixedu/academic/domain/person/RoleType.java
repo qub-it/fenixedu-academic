@@ -83,8 +83,6 @@ public enum RoleType implements IPresentableEnum {
 
     PEDAGOGICAL_COUNCIL("#pedagogicalCouncil"),
 
-    CANDIDATE("candidate"),
-
     ACADEMIC_ADMINISTRATIVE_OFFICE("#academicAdmOffice"),
 
     LIBRARY("#library"),
