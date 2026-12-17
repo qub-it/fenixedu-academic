@@ -501,8 +501,7 @@ public class Enrolment extends Enrolment_Base implements IEnrolment {
 
     @Override
     public Set<CurriculumLine> getCurriculumLinesForCurriculum(final StudentCurricularPlan studentCurricularPlan) {
-        return studentCurricularPlan.getCreditsSet().stream()
-                .filter(c -> c.getEnrolmentsSet().stream().anyMatch(ew -> ew.getIEnrolment() == this))
+        return studentCurricularPlan.getCreditsSet().stream().filter(c -> c.hasIEnrolments(this))
                 .flatMap(c -> c.getCreditsTargets().stream()).collect(Collectors.toSet());
     }
 
