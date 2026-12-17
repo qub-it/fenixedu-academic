@@ -39,8 +39,13 @@ public class ExecutionYearTest {
         List<ExecutionYear> notClosedExecutionYears = ExecutionYear.readNotClosedExecutionYears();
         assertTrue(notClosedExecutionYears.containsAll(List.of(executionYearFirst, executionYearCurrent, executionYearLast)));
 
+        final PeriodState previousState = executionYearFirst.getState();
         executionYearFirst.setState(PeriodState.CLOSED);
-        assertFalse(ExecutionYear.readNotClosedExecutionYears().contains(executionYearFirst));
+        try {
+            assertFalse(ExecutionYear.readNotClosedExecutionYears().contains(executionYearFirst));
+        } finally {
+            executionYearFirst.setState(previousState);
+        }
     }
 
     @Test
