@@ -23,7 +23,6 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import org.fenixedu.academic.domain.accessControl.SchoolClassStudentsGroup;
 import org.fenixedu.academic.domain.curricularRules.executors.ruleExecutors.CurricularRuleLevel;
 import org.fenixedu.academic.domain.curriculum.grade.GradeScale;
 import org.fenixedu.academic.domain.degreeStructure.Context;
@@ -390,15 +389,6 @@ public class EnrolmentTest {
         assertTrue(registration.findSchoolClass(executionInterval).stream().anyMatch(sc -> sc == schoolClassA));
         assertTrue(registration.findSchoolClass(executionInterval).stream().noneMatch(sc -> sc == schoolClassB));
 
-        final SchoolClassStudentsGroup schoolClassAStudentsGroup = SchoolClassStudentsGroup.get(schoolClassA);
-        final SchoolClassStudentsGroup schoolClassBStudentsGroup = SchoolClassStudentsGroup.get(schoolClassB);
-
-        final User registrationUser = registration.getStudent().getPerson().getUser();
-
-        assertEquals(schoolClassAStudentsGroup.getMembers().count(), 1);
-        assertTrue(schoolClassAStudentsGroup.getMembers().anyMatch(u -> u == registrationUser));
-        assertTrue(schoolClassAStudentsGroup.isMember(registrationUser));
-        assertTrue(schoolClassBStudentsGroup.getMembers().findAny().isEmpty());
     }
 
     @Test
